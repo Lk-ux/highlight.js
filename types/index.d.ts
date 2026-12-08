@@ -38,7 +38,7 @@ declare module 'highlight.js' {
         configure: (options: Partial<HLJSOptions>) => void
         initHighlighting: () => void
         initHighlightingOnLoad: () => void
-        highlightAll: () => void
+        highlightAll: (options?: { root?: ParentNode }) => void
         registerLanguage: (languageName: string, language: LanguageFn) => void
         unregisterLanguage: (languageName: string) => void
         listLanguages: () => string[]
