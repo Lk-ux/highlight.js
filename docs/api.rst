@@ -70,8 +70,17 @@ in the ``class`` attribute of the DOM node. See the :doc:`scopes reference
 highlightAll
 ------------
 
-Applies highlighting to all elements on a page matching the configured ``cssSelector``.
-The default ``cssSelector`` value is ``'pre code'``, which highlights all code blocks.
+Applies highlighting to all elements matching the configured ``cssSelector`` within a root.
+The optional ``root`` property accepts a ``Document``, ``Element``, or ``ShadowRoot`` and
+defaults to ``document``. The default ``cssSelector`` value is ``'pre code'``, which highlights
+all code blocks.
+
+For example, to highlight code blocks inside a Shadow DOM or a specific element:
+
+.. code-block:: javascript
+
+  hljs.highlightAll({ root: shadowRoot })
+
 This can be called before or after the page's ``onload`` event has fired.
 
 
