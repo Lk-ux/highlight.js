@@ -76,7 +76,8 @@ highlightAll
 
 Applies highlighting to all elements matching the configured ``cssSelector`` within a root.
 The default root is ``document``, which preserves the existing behavior of highlighting
-all matching elements on the page. The root can also be an ``Element``, ``DocumentFragment``,
+all matching elements on the page. The default ``cssSelector`` is ``'pre code'``. The root can
+also be an ``Element``, ``DocumentFragment``,
 or ``ShadowRoot`` to limit highlighting to that subtree. The configured ``cssSelector``
 continues to apply within the selected root.
 
