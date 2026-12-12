@@ -70,9 +70,18 @@ in the ``class`` attribute of the DOM node. See the :doc:`scopes reference
 highlightAll
 ------------
 
-Applies highlighting to all elements on a page matching the configured ``cssSelector``.
-The default ``cssSelector`` value is ``'pre code'``, which highlights all code blocks.
-This can be called before or after the page's ``onload`` event has fired.
+::
+
+  highlightAll({root})
+
+Applies highlighting to all elements matching the configured ``cssSelector`` within a root.
+The default root is ``document``, which preserves the existing behavior of highlighting
+all matching elements on the page. The root can also be an ``Element``, ``DocumentFragment``,
+or ``ShadowRoot`` to limit highlighting to that subtree. The configured ``cssSelector``
+continues to apply within the selected root.
+
+When called with the document while it is still loading, highlighting is deferred until
+``DOMContentLoaded``. Other roots are processed immediately.
 
 
 newInstance

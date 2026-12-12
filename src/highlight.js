@@ -829,16 +829,18 @@ const HLJS = function(hljs) {
   let wantsHighlight = false;
 
   /**
-   * auto-highlights all pre>code elements on the page
+   * auto-highlights all elements matching the configured cssSelector within a root
+   *
+   * @param {{root?: ParentNode}} [options]
    */
-  function highlightAll() {
+  function highlightAll({ root = document } = {}) {
     function boot() {
       // if a highlight was requested before DOM was loaded, do now
-      highlightAll();
+      highlightAll({ root });
     }
 
     // if we are called too early in the loading process
-    if (document.readyState === "loading") {
+    if (root === document && document.readyState === "loading") {
       // make sure the event listener is only added once
       if (!wantsHighlight) {
         window.addEventListener('DOMContentLoaded', boot, false);
@@ -847,7 +849,7 @@ const HLJS = function(hljs) {
       return;
     }
 
-    const blocks = document.querySelectorAll(options.cssSelector);
+    const blocks = root.querySelectorAll(options.cssSelector);
     blocks.forEach(highlightElement);
   }
 
